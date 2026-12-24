@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Biodata Maker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f7f9;--card:#fff;--text:#16202a;--muted:#5c6b7a;--line:#d5dbe2;--accent:#0b5cad;--accent-t:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12171d;--card:#1b222b;--text:#e8edf2;--muted:#9aa8b6;--line:#2f3a46;--accent:#5aa6ee;--accent-t:#0b1520}}
+:root[data-theme="dark"]{--bg:#12171d;--card:#1b222b;--text:#e8edf2;--muted:#9aa8b6;--line:#2f3a46;--accent:#5aa6ee;--accent-t:#0b1520}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 14px 60px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+fieldset{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 16px;padding:14px 14px 6px}
+legend{font-weight:700;padding:0 6px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.full{grid-column:1/-1}
+label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:3px}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+input[type=text],input:not([type]),input[inputmode],select{text-transform:uppercase}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
+.field{margin-bottom:10px}
+.edu{margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.edu:last-child{border-bottom:0}
+.edu h3{margin:0 0 8px;font-size:.9rem}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-t);font:700 1rem system-ui,sans-serif;cursor:pointer}
+button:disabled{opacity:.6}
+#msg{margin-top:10px;min-height:1.4em;font-size:.92rem}
+.err{color:#c0392b}.ok{color:#1e8449}
+.note{color:var(--muted);font-size:.8rem;margin-top:12px}
+.credit{text-align:center;font-weight:600;font-size:.85rem;margin-top:22px;color:var(--muted)}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.g3{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Biodata Maker</h1>
+<p class="sub">Fill in your details and download your biodata sheet as a PDF.</p>
+
+<fieldset><legend>1. Academic / Training</legend><div class="grid">
+<div class="field full"><label>Academy name</label><input id="academy" value="Bangladesh Marine Academy, Rangpur"></div>
+<div class="field"><label>Batch</label><input id="batch" placeholder="e.g. 5th"></div>
+<div class="field"><label>Rank</label><select id="rank"><option>Deck Cadet</option><option>Engine Cadet</option></select></div>
+<div class="field full"><label>Merit position (if applicable)</label><input id="merit"></div>
+</div></fieldset>
+
+<fieldset><legend>2. Personal Information</legend><div class="grid">
+<div class="field full"><label>Name *</label><input id="name"></div>
+<div class="field"><label>Father’s name</label><input id="father"></div>
+<div class="field"><label>Mother’s name</label><input id="mother"></div>
+<div class="field"><label>Date of birth</label><input id="dob" type="date"></div>
+<div class="field"><label>Place of birth</label><input id="pob"></div>
+<div class="field full"><label>NID / Passport / Birth certificate number</label><input id="idno"></div>
+<div class="field"><label>Height (feet / inches)</label><div style="display:flex;gap:8px"><input id="hft" inputmode="numeric" placeholder="ft"><input id="hin" inputmode="decimal" placeholder="in"></div></div>
+<div class="field"><label>Identification mark</label><input id="mark" placeholder="NIL if none"></div>
+<div class="field"><label>Color of eyes</label><input id="eyes"></div>
+<div class="field"><label>Color of hair</label><input id="hair"></div>
+<div class="field"><label>Complexion</label><input id="complexion"></div>
+<div class="field"><label>Gender</label><select id="gender"><option>Male</option><option>Female</option></select></div>
+<div class="field full"><label>Religion</label><input id="religion"></div>
+</div></fieldset>
+
+<fieldset><legend>3. Educational Information</legend>
+<div class="edu"><h3>SSC / Equivalent</h3><div class="g3">
+<div><label>Board</label><input id="ssc_b"></div><div><label>Group</label><input id="ssc_g"></div><div><label>Registration no.</label><input id="ssc_r"></div>
+<div><label>Roll no.</label><input id="ssc_o"></div><div><label>Passing year</label><input id="ssc_y" inputmode="numeric"></div><div><label>CGPA/GPA</label><input id="ssc_c"></div></div></div>
+<div class="edu"><h3>HSC / Equivalent</h3><div class="g3">
+<div><label>Board</label><input id="hsc_b"></div><div><label>Group</label><input id="hsc_g"></div><div><label>Registration no.</label><input id="hsc_r"></div>
+<div><label>Roll no.</label><input id="hsc_o"></div><div><label>Passing year</label><input id="hsc_y" inputmode="numeric"></div><div><label>CGPA/GPA</label><input id="hsc_c"></div></div></div>
+<div class="edu"><h3>Pre-Sea Course</h3><div class="g3">
+<div><label>Institute</label><input id="ps_b" value="BMAR"></div><div><label>Group</label><input id="ps_g" placeholder="Nautical / Marine"></div><div><label>Registration no.</label><input id="ps_r"></div>
+<div><label>Roll no.</label><input id="ps_o"></div><div><label>Passing year</label><input id="ps_y" inputmode="numeric"></div><div><label>CGPA/GPA</label><input id="ps_c"></div></div></div>
+</fieldset>
+
+<fieldset><legend>4. Permanent Address</legend><div class="grid">
+<div class="field full"><label>Village / House no. / Road / Ward no.</label><input id="village"></div>
+<div class="field"><label>Post office (with post code)</label><input id="po"></div>
+<div class="field"><label>Thana / Upazila</label><input id="upazila"></div>
+<div class="field full"><label>District</label><input id="district"></div>
+</div></fieldset>
+
+<fieldset><legend>Contact</legend><div class="grid">
+<div class="field"><label>Mobile number</label><input id="mobile" inputmode="tel" placeholder="+8801XXXXXXXXX"></div>
+<div class="field"><label>Date</label><input id="date" type="date"></div>
+</div></fieldset>
+
+<button id="go" type="button">Download Biodata PDF</button>
+<div id="msg" role="status"></div>
+<p class="note">Your details are used only in your browser to build the PDF. Nothing is stored or sent anywhere.</p>
+<p class="credit">Developed by MD AL SHAHRIAR, BMAR 5<sup>th</sup> batch</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var msg=$("msg"), photoData=null, dl=null;
+$("date").value=new Date().toISOString().slice(0,10);
+
+
+if($("photo"))$("photo").addEventListener("change",function(e){
+  var f=e.target.files[0]; photoData=null; if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    var im=new Image();
+    im.onload=function(){
+      var W=300,H=360,c=document.createElement("canvas");c.width=W;c.height=H;
+      var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);
+      var s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;
+      x.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+      photoData=c.toDataURL("image/jpeg",0.85);
+    };
+    im.src=r.result;
+  };
+  r.readAsDataURL(f);
+});
+
+function v(id){return ($(id).value||"").trim().toUpperCase()}
+function heightCm(){var f=parseFloat($("hft").value)||0,i=parseFloat($("hin").value)||0;if(!f&&!i)return "";return String(Math.round((f*12+i)*2.54))}
+function fmtDate(s){if(!s)return "";var p=s.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
+function dobText(){var s=$("dob").value;if(!s)return "";var d=new Date(s+"T00:00:00");return String(d.getDate()).padStart(2,"0")+" "+d.toLocaleString("en-GB",{month:"long"}).toUpperCase()+" "+d.getFullYear()}
+
+function build(){
+  var J=window.jspdf.jsPDF, pdf=new J({unit:"mm",format:"a4"});
+  var M=12, TW=186, RH=6.6;
+  pdf.setFont("times","bold");pdf.setFontSize(17);pdf.text("BIODATA",M+(TW-36)/2,24,{align:"center"});
+  pdf.setLineWidth(0.3);
+  pdf.rect(M+TW-32,10,32,38);
+  if(photoData){pdf.addImage(photoData,"JPEG",M+TW-32,10,32,38)}
+  else{pdf.setFont("times","italic");pdf.setFontSize(8);pdf.text("Passport-size",M+TW-16,28,{align:"center"});pdf.text("photo",M+TW-16,32,{align:"center"})}
+  var y=54;
+  function head(t){pdf.setFont("times","bold");pdf.setFontSize(10.5);pdf.text(t,M,y);y+=2}
+  function kv(rows,lw){
+    pdf.setFontSize(10);
+    rows.forEach(function(r){
+      pdf.setFont("times","normal");
+      pdf.rect(M,y,lw,RH);pdf.rect(M+lw,y,5,RH);pdf.rect(M+lw+5,y,TW-lw-5,RH);
+      pdf.text(r[0],M+1.5,y+4.5);pdf.text(":",M+lw+2.5,y+4.5,{align:"center"});
+      pdf.setFont("times","normal");
+      var t=pdf.splitTextToSize(r[1]||"",TW-lw-8)[0]||"";
+      var bm=(r[0]==="Batch")?t.match(/^(\d+)\s*(ST|ND|RD|TH)?$/):null;
+      if(bm){
+        var n=parseInt(bm[1],10),m100=n%100,m10=n%10;
+        var sf=bm[2]||((m100>=11&&m100<=13)?"TH":(m10===1?"ST":m10===2?"ND":m10===3?"RD":"TH"));
+        pdf.text(bm[1],M+lw+6.5,y+4.5);
+        var nw=pdf.getTextWidth(bm[1]);
+        pdf.setFontSize(7);pdf.text(sf.toLowerCase(),M+lw+6.5+nw+0.3,y+3);pdf.setFontSize(10);
+      }else{
+        pdf.text(t,M+lw+6.5,y+4.5);
+      }
+      y+=RH;
+    });
+    y+=6;
+  }
+  head("1. ACADEMIC/TRAINING INFORMATION");
+  kv([["Academy Name",v("academy")],["Batch",v("batch")],["Rank",v("rank")],["Merit Position (if applicable)",v("merit")]],62);
+  head("2. PERSONAL INFORMATION");
+  kv([["Name",v("name")],["Father’s Name",v("father")],["Mother’s Name",v("mother")],["Date of Birth",dobText()],["Place of Birth",v("pob")],
+      ["NID/Passport/Birth Certificate No.",v("idno")],["Height (in CM)",heightCm()],["Identification Mark",v("mark")],["Color of Eyes",v("eyes")],
+      ["Color of Hair",v("hair")],["Complexion",v("complexion")],["Gender",v("gender")],["Religion",v("religion")]],62);
+  head("3. EDUCATIONAL INFORMATION");
+  var cw=[32,28,20,30,24,24,28],hd=["Examination","Board/Institute","Group","Registration No.","Roll No.","Passing Year","CGPA/GPA"];
+  var ed=[["SSC/Equivalent","ssc"],["HSC/Equivalent","hsc"],["Pre-Sea Course","ps"]];
+  function row(cells,bold){
+    var x=M;pdf.setFont("times",bold?"bold":"normal");pdf.setFontSize(9);
+    cells.forEach(function(t,i){
+      pdf.rect(x,y,cw[i],RH);
+      var s=pdf.splitTextToSize(t||"",cw[i]-2)[0]||"";
+      pdf.text(s,i===0&&!bold?x+1.5:x+cw[i]/2,y+4.5,{align:i===0&&!bold?"left":"center"});
+      x+=cw[i];
+    });
+    y+=RH;
+  }
+  row(hd,true);
+  ed.forEach(function(e){var p=e[1];row([e[0],v(p+"_b"),v(p+"_g"),v(p+"_r"),v(p+"_o"),v(p+"_y"),v(p+"_c")],false)});
+  y+=6;
+  head("4. PERMANENT ADDRESS");
+  kv([["Village/House No/Road/Ward No.",v("village")],["Post Office (with Post Code)",v("po")],["Thana/Upazila",v("upazila")],["District",v("district")]],70);
+  y+=4;
+  pdf.setFont("times","normal");pdf.setFontSize(10);
+  pdf.text("Date: "+fmtDate($("date").value),M,y);
+  pdf.setFont("times","normal");pdf.text("Name: "+v("name"),M+70,y);
+  y+=14;
+  pdf.setFont("times","normal");pdf.text("Signature: ____________________",M,y);
+  pdf.text("Mobile Number: "+($("mobile").value.trim()||"______________________"),M+70,y);
+  return pdf.output("blob");
+}
+
+$("go").addEventListener("click",function(){
+  msg.className="";msg.textContent="";
+  if(!$("name").value.trim()){msg.className="err";msg.textContent="Please enter your name first.";$("name").focus();return}
+  if(!window.jspdf){msg.className="err";msg.textContent="The PDF tool did not load. Check your connection and reload.";return}
+  var blob;
+  try{blob=build()}catch(e){msg.className="err";msg.textContent="Could not build the PDF.";return}
+  var fn="Biodata_"+$("name").value.trim().replace(/[^A-Za-z0-9]+/g,"_")+".pdf";
+  var url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=fn;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(url);a.remove()},1000);
+  msg.className="ok";msg.textContent="Downloaded: "+fn;
+});
+})();
+</script>
+</body>
+</html>
